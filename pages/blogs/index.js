@@ -6,6 +6,14 @@ import styles from "@/styles/BlogIndex.module.scss";
 // (pages/research, listed in data/research-content.js).
 const blogs = [
   {
+    slug: "loop",
+    title: "Loop: A Lean AI Agent Runtime",
+    date: "30th November, 2026",
+    description:
+      "Nine agent harnesses, one CPU, 256 MiB of memory. Loop passed 97% of its runs and never ran out of memory. Our open-source runtime, with one permission gate for every tool call.",
+    span: 2,
+  },
+  {
     slug: "dhrith",
     title:
       "Dhrith: Emotionally Intelligent ASR for India's Multilingual Voices",

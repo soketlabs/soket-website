@@ -33,7 +33,7 @@ export const homeContent = {
     // visitor's browser and hides every dismissible message; the rest keep showing.
     banners: [
       {
-        text: "New: Loop, an open-source agentic terminal. Fastest median task time of 10 harnesses we benchmarked.",
+        text: "New: Loop, an open-source agentic harness. Fastest median task time of 9 harnesses we benchmarked.",
         cta: "Try Loop",
         href: "https://loop.soket.ai/introduction",
         duration: 6,

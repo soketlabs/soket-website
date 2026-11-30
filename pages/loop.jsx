@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Image from "next/image";
 import Link from "next/link";
 import CopyCommand from "@/components/CopyCommand";
 import LoopDemoVideo from "@/components/LoopDemoVideo";
@@ -10,10 +11,10 @@ export default function LoopPage() {
   return (
     <>
       <Head>
-        <title>Loop — Agentic Terminal | Soket AI Labs</title>
+        <title>Loop — Agentic Harness | Soket AI Labs</title>
         <meta
           name="description"
-          content="Loop is an open-source agentic terminal. Run tasks, automate workflows, and let agents work in secure sandboxes."
+          content="Loop is an open-source agentic harness. Run tasks, automate workflows, and let agents work in secure sandboxes."
         />
       </Head>
 
@@ -21,6 +22,26 @@ export default function LoopPage() {
         {/* Hero */}
         <section className="pt-16 sm:pt-24 lg:pt-32 pb-8 sm:pb-10 text-center">
           <div className="container-content">
+            <div className="flex items-center justify-center gap-4 mb-8">
+              <Image
+                priority
+                src="/images/brand/loop-logo.svg"
+                alt="Loop"
+                width={1024}
+                height={1024}
+                className="h-14 w-14"
+              />
+              <span className="font-geist-mono text-xs uppercase tracking-label text-muted">
+                by
+              </span>
+              <Image
+                src="/images/brand/soket-logo.svg"
+                alt="Soket AI"
+                width={910}
+                height={193}
+                className="h-[29px] w-auto"
+              />
+            </div>
             <p className="font-geist-mono text-xs uppercase tracking-label text-muted mb-4">
               {LOOP_HERO.label}
             </p>
@@ -34,6 +55,20 @@ export default function LoopPage() {
             {/* Install Command */}
             <div className="flex justify-center mb-8 w-full">
               <CopyCommand command={LOOP_HERO.install} />
+            </div>
+
+            {/* Loop Blog and Loop News */}
+            <div className="flex flex-wrap justify-center gap-3 mb-8">
+              {LOOP_HERO.links.map(({ label, href }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-ink text-ink font-geist text-sm hover:border-soket-blue hover:text-soket-blue transition-colors"
+                >
+                  {label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ))}
             </div>
 
             {/* GitHub Link */}

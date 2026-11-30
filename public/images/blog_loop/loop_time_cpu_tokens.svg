@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 354" role="img" aria-label="Time, CPU and tokens per task" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+<title>Time, CPU and tokens per task</title>
+<rect width="760" height="354" fill="#ffffff"/>
+<text x="24" y="30" font-size="17" fill="#1f2328" text-anchor="start" font-weight="650" >Time, CPU and tokens per task</text>
+<text x="24" y="52" font-size="13" fill="#6b7280" text-anchor="start" font-weight="400" >Medians per passed task at 1024 and 2048 MiB. Lower is better. Time includes waiting for the model.</text>
+<text x="122" y="101.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="700" >Loop</text>
+<text x="122" y="127.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="400" >DeepSeek Harness</text>
+<text x="122" y="153.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="400" >OMP</text>
+<text x="122" y="179.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="400" >Goose</text>
+<text x="122" y="205.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="400" >Pi</text>
+<text x="122" y="231.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="400" >Cline</text>
+<text x="122" y="257.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="400" >Kilo Code</text>
+<text x="122" y="283.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="400" >Hermes</text>
+<text x="122" y="309.0" font-size="12.5" fill="#1f2328" text-anchor="end" font-weight="400" >OpenCode</text>
+<text x="132.0" y="72" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" >Time per task (s)</text>
+<line x1="132.0" y1="80" x2="132.0" y2="318" stroke="#e5e7eb"/>
+<text x="132.0" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >0</text>
+<line x1="209.7" y1="80" x2="209.7" y2="318" stroke="#e5e7eb"/>
+<text x="209.66666666666669" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >70</text>
+<line x1="287.3" y1="80" x2="287.3" y2="318" stroke="#e5e7eb"/>
+<text x="287.33333333333337" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >140</text>
+<rect x="132.0" y="89" width="54.4" height="16" rx="2.5" fill="#1b41ff"/>
+<text x="190.36666666666667" y="101.0" font-size="11" fill="#1b41ff" text-anchor="start" font-weight="700" >49</text>
+<rect x="132.0" y="115" width="112.1" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="248.06190476190477" y="127.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >101</text>
+<rect x="132.0" y="141" width="133.1" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="269.1428571428571" y="153.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >120</text>
+<rect x="132.0" y="167" width="105.4" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="241.40476190476193" y="179.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >95</text>
+<rect x="132.0" y="193" width="103.2" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="239.18571428571428" y="205.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >93</text>
+<rect x="132.0" y="219" width="144.2" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="280.2380952380953" y="231.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >130</text>
+<rect x="132.0" y="245" width="84.3" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="220.32380952380953" y="257.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >76</text>
+<rect x="132.0" y="271" width="132.0" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="268.0333333333333" y="283.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >119</text>
+<rect x="132.0" y="297" width="66.6" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="202.57142857142856" y="309.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >60</text>
+<text x="339.33333333333337" y="72" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" >CPU time per task (s)</text>
+<line x1="339.3" y1="80" x2="339.3" y2="318" stroke="#e5e7eb"/>
+<text x="339.33333333333337" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >0</text>
+<line x1="417.0" y1="80" x2="417.0" y2="318" stroke="#e5e7eb"/>
+<text x="417.00000000000006" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >20</text>
+<line x1="494.7" y1="80" x2="494.7" y2="318" stroke="#e5e7eb"/>
+<text x="494.66666666666674" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >40</text>
+<rect x="339.33333333333337" y="89" width="9.3" height="16" rx="2.5" fill="#1b41ff"/>
+<text x="352.65333333333336" y="101.0" font-size="11" fill="#1b41ff" text-anchor="start" font-weight="700" >2.4</text>
+<rect x="339.33333333333337" y="115" width="29.5" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="372.8466666666667" y="127.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >7.6</text>
+<rect x="339.33333333333337" y="141" width="38.8" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="382.1666666666667" y="153.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >10</text>
+<rect x="339.33333333333337" y="167" width="15.1" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="358.47833333333335" y="179.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >3.9</text>
+<rect x="339.33333333333337" y="193" width="23.7" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="367.0216666666667" y="205.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >6.1</text>
+<rect x="339.33333333333337" y="219" width="55.5" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="398.86500000000007" y="231.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >14.3</text>
+<rect x="339.33333333333337" y="245" width="92.0" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="435.36833333333334" y="257.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >23.7</text>
+<rect x="339.33333333333337" y="271" width="135.1" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="478.47333333333336" y="283.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >34.8</text>
+<rect x="339.33333333333337" y="297" width="84.7" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="427.99" y="309.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >21.8</text>
+<text x="546.6666666666667" y="72" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" >Tokens per task (k)</text>
+<line x1="546.7" y1="80" x2="546.7" y2="318" stroke="#e5e7eb"/>
+<text x="546.6666666666667" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >0</text>
+<line x1="620.6" y1="80" x2="620.6" y2="318" stroke="#e5e7eb"/>
+<text x="620.6349206349207" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >100</text>
+<line x1="694.6" y1="80" x2="694.6" y2="318" stroke="#e5e7eb"/>
+<text x="694.6031746031747" y="334" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" >200</text>
+<rect x="546.6666666666667" y="89" width="28.1" height="16" rx="2.5" fill="#1b41ff"/>
+<text x="578.7746031746033" y="101.0" font-size="11" fill="#1b41ff" text-anchor="start" font-weight="700" >38</text>
+<rect x="546.6666666666667" y="115" width="51.8" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="602.4444444444446" y="127.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >70</text>
+<rect x="546.6666666666667" y="141" width="107.3" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="657.920634920635" y="153.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >145</text>
+<rect x="546.6666666666667" y="167" width="61.4" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="612.0603174603175" y="179.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >83</text>
+<rect x="546.6666666666667" y="193" width="31.8" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="582.4730158730159" y="205.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >43</text>
+<rect x="546.6666666666667" y="219" width="57.7" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="608.3619047619048" y="231.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >78</text>
+<rect x="546.6666666666667" y="245" width="149.4" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="700.0825396825397" y="257.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >202</text>
+<rect x="546.6666666666667" y="271" width="145.0" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="695.6444444444445" y="283.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >196</text>
+<rect x="546.6666666666667" y="297" width="72.5" height="16" rx="2.5" fill="#c4c9d2"/>
+<text x="623.1555555555557" y="309.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" >98</text>
+</svg>

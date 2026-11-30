@@ -2,9 +2,15 @@ export const LOOP_HERO = {
   label: "// LOOP",
   title: "Your terminal, with agents.",
   description:
-    "Loop is an open-source agentic terminal. Run tasks, automate workflows, and let agents work in secure sandboxes.",
+    "Loop is an open-source agentic harness. Run tasks, automate workflows, and let agents work in secure sandboxes.",
   install: "curl -fsSL https://loop.soket.ai/install | bash",
   github: "https://github.com/soketlabs/loop",
+  // Buttons under the install command. The blog link only works once the
+  // Loop blog (pages/blogs/loop.mdx) is live, so publish them together.
+  links: [
+    { label: "Loop Blog", href: "/blogs/loop" },
+    { label: "Loop News", href: "/news/loop-harness-launch" },
+  ],
 };
 
 export const LOOP_FEATURES = [
