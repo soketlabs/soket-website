@@ -22,6 +22,7 @@ export const homeContent = {
         ],
       },
       { label: "Blog", href: "/blogs" },
+      { label: "News", href: "/news" },
       { label: "Careers", href: "/careers/jobs" },
     ],
     console: { label: "Console", href: "https://console.soket.ai" },
@@ -280,7 +281,7 @@ export const homeContent = {
         title: "When LLMs Stop Following Steps",
         summary:
           "EACL 2027 Main Conference. A diagnostic study of how well language models execute step-by-step procedures.",
-        href: "/blogs/procedural_execution",
+        href: "/research/procedural_execution",
       },
       {
         slug: "task_specificity_score",
@@ -288,32 +289,17 @@ export const homeContent = {
         title: "Task–Specificity Score",
         summary:
           "EMNLP 2026. Measuring how much instructions really matter for supervision.",
-        href: "/blogs/task_specificity_score",
+        href: "/research/task_specificity_score",
       },
       {
         slug: "coshe_eval",
         date: "2025",
         title: "CoSHE-Eval",
         summary: "A 30-hour Hindi–English code-switching ASR benchmark.",
-        href: "/blogs/coshe_eval",
-      },
-      {
-        slug: "dhrith",
-        date: "2025",
-        title: "Dhrith",
-        summary:
-          "Emotion-aware speech recognition for India's multilingual voices.",
-        href: "/blogs/dhrith",
-      },
-      {
-        slug: "pragna_1b",
-        date: "2024",
-        title: "Pragna-1B",
-        summary: "Our open 1.25B multilingual model, trained from scratch.",
-        href: "/blogs/pragna_1b",
+        href: "/research/coshe_eval",
       },
     ],
-    link: { label: "All research & releases", href: "/blogs" },
+    link: { label: "All research", href: "/research" },
   },
 
   cta: {
@@ -351,7 +337,7 @@ export const homeContent = {
       {
         title: "Research",
         links: [
-          { label: "Directions", href: "/project-eka" },
+          { label: "Directions", href: "/research" },
           { label: "Publications", href: "/blogs" },
           { label: "Open source", href: "https://github.com/soketlabs" },
         ],
@@ -360,6 +346,7 @@ export const homeContent = {
         title: "Company",
         links: [
           { label: "About", href: "/about" },
+          { label: "News", href: "/news" },
           { label: "Careers", href: "/careers/jobs" },
           { label: "Contact", href: "/contact" },
         ],

@@ -74,32 +74,20 @@ export const RESEARCH_PUBLICATIONS = [
     year: "2027",
     description:
       "EACL 2027 Main Conference. A diagnostic study of how well language models execute step-by-step procedures.",
-    href: "/blogs/procedural_execution",
+    href: "/research/procedural_execution",
   },
   {
     title: "Task–Specificity Score",
     year: "2026",
     description:
       "EMNLP 2026. Measuring how much instructions really matter for supervision.",
-    href: "/blogs/task_specificity_score",
+    href: "/research/task_specificity_score",
   },
   {
     title: "CoSHE-Eval",
     year: "2025",
     description: "A 30-hour Hindi–English code-switching ASR benchmark.",
-    href: "/blogs/coshe_eval",
-  },
-  {
-    title: "Dhrith",
-    year: "2025",
-    description: "Emotion-aware speech recognition for multilingual India.",
-    href: "/blogs/dhrith",
-  },
-  {
-    title: "Pragna-1B",
-    year: "2024",
-    description: "Open 1.25B multilingual model for Indian languages.",
-    href: "/blogs/pragna_1b",
+    href: "/research/coshe_eval",
   },
 ];
 

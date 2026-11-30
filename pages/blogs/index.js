@@ -2,34 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import styles from "@/styles/BlogIndex.module.scss";
 
+// Blog posts only. Papers and technical reports are on the Research page
+// (pages/research, listed in data/research-content.js).
 const blogs = [
-  {
-    slug: "procedural_execution",
-    title:
-      "When LLMs Stop Following Steps: A Diagnostic Study of Procedural Execution in Language Models",
-    date: "1st May, 2026",
-    description:
-      "EACL 2027 Main Conference. A diagnostic study of how well language models execute step-by-step procedures.",
-    span: 1,
-  },
-  {
-    slug: "task_specificity_score",
-    title:
-      "Task–Specificity Score: Measuring How Much Instructions Really Matter for Supervision",
-    date: "3rd February, 2026",
-    description:
-      "EMNLP 2026. Measuring how much instructions really matter for supervision.",
-    span: 1,
-  },
-  {
-    slug: "coshe_eval",
-    title:
-      "CoSHE-Eval: A Code-Switching ASR Benchmark for Hindi–English Speech",
-    date: "12th November, 2025",
-    description:
-      "CoSHE-Eval is a 30-hour Hindi–English code-switching evaluation dataset designed to benchmark ASR systems under realistic multilingual speech conditions.",
-    span: 1,
-  },
   {
     slug: "dhrith",
     title:
@@ -37,7 +12,7 @@ const blogs = [
     date: "6th November, 2025",
     description:
       "Dhrith is our next-generation ASR model that listens beyond words. It understands emotion, rhythm, and code-switched language.",
-    span: 1,
+    span: 2,
   },
   {
     slug: "pragna_1b",
@@ -76,9 +51,9 @@ export default function BlogIndex() {
     <main className={styles.blog_index}>
         <div className={styles.header}>
           <p className={styles.label}>// BLOG</p>
-          <h1 className={styles.title}>Research & updates</h1>
+          <h1 className={styles.title}>From the lab</h1>
           <p className={styles.subtitle}>
-            Exploring the frontiers of AI, language models, and multilingual technology
+            Stories, releases and behind-the-scenes notes from the Soket team.
           </p>
         </div>
 

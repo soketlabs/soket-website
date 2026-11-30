@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useState, useEffect, useRef } from "react";
 import { homeContent } from "@/data/content";
 
@@ -15,6 +16,19 @@ export default function Header() {
   const headerRef = useRef(null);
 
   const { nav } = homeContent;
+
+  // The menu item for the page being viewed is blue; the rest stay black.
+  // "/blogs/x" counts as Blog, "/careers/jobs/x" as Careers, and Products
+  // is blue on any of its own pages.
+  const { asPath } = useRouter();
+  const currentPath = asPath.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  const isActive = (href) =>
+    href === "/"
+      ? currentPath === "/"
+      : href.startsWith("/") &&
+        (currentPath === href || currentPath.startsWith(`${href}/`));
+  const isLinkActive = (link) =>
+    link.dropdown ? link.dropdown.some((item) => isActive(item.href)) : isActive(link.href);
   const banners = nav.banners.filter(
     (banner) => !(banner.dismissible && hiringDismissed),
   );
@@ -215,7 +229,9 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={(event) => toggleDropdown(link.label, event)}
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-full text-soket-blue hover:bg-hairline/50 transition-colors font-geist text-sm"
+                        className={`flex items-center gap-1.5 px-4 py-2 rounded-full hover:bg-hairline/50 transition-colors font-geist text-sm ${
+                          isLinkActive(link) ? "text-soket-blue" : "text-ink"
+                        }`}
                         aria-expanded={openDropdown === link.label}
                       >
                         {link.label}
@@ -243,7 +259,9 @@ export default function Header() {
                             <Link
                               key={item.label}
                               href={item.href}
-                              className="block px-4 py-2.5 text-sm text-ink hover:text-soket-blue hover:bg-hairline/50 transition-colors"
+                              className={`block px-4 py-2.5 text-sm hover:text-soket-blue hover:bg-hairline/50 transition-colors ${
+                                isActive(item.href) ? "text-soket-blue" : "text-ink"
+                              }`}
                               onClick={() => setOpenDropdown(null)}
                             >
                               {item.label}
@@ -256,7 +274,9 @@ export default function Header() {
                     <Link
                       key={link.label}
                       href={link.href}
-                      className="px-4 py-2 rounded-full text-ink hover:bg-hairline/50 transition-colors font-geist text-sm"
+                      className={`px-4 py-2 rounded-full hover:bg-hairline/50 transition-colors font-geist text-sm ${
+                        isLinkActive(link) ? "text-soket-blue" : "text-ink"
+                      }`}
                     >
                       {link.label}
                     </Link>
@@ -326,7 +346,9 @@ export default function Header() {
                     <button
                       type="button"
                       onClick={(event) => toggleDropdown(link.label, event)}
-                      className="flex items-center justify-between w-full py-3 text-soket-blue font-geist"
+                      className={`flex items-center justify-between w-full py-3 font-geist ${
+                        isLinkActive(link) ? "text-soket-blue" : "text-ink"
+                      }`}
                       aria-expanded={openDropdown === link.label}
                     >
                       {link.label}
@@ -354,7 +376,9 @@ export default function Header() {
                           <Link
                             key={item.label}
                             href={item.href}
-                            className="block py-2 text-muted hover:text-soket-blue transition-colors"
+                            className={`block py-2 hover:text-soket-blue transition-colors ${
+                              isActive(item.href) ? "text-soket-blue" : "text-muted"
+                            }`}
                             onClick={closeMobileMenu}
                           >
                             {item.label}
@@ -367,7 +391,9 @@ export default function Header() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="block py-3 text-ink hover:text-soket-blue transition-colors font-geist"
+                    className={`block py-3 hover:text-soket-blue transition-colors font-geist ${
+                      isLinkActive(link) ? "text-soket-blue" : "text-ink"
+                    }`}
                     onClick={closeMobileMenu}
                   >
                     {link.label}
