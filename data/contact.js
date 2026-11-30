@@ -21,5 +21,6 @@ export const officeAddress = {
     "3rd Phase, J. P. Nagar",
     "Bengaluru, Karnataka 560078",
   ],
-  mapUrl: "https://maps.app.goo.gl/LkrhMkexi8r5x7HEA",
+  // Used by every map link on the site (Contact page, About page).
+  mapUrl: "https://maps.app.goo.gl/tVJknDCNEZLhHTzcA",
 };
