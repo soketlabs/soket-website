@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-label="Subagent policy nesting" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+<title>Subagent policy nesting</title>
+<rect width="760" height="270" fill="#ffffff"/>
+<text x="24" y="30" font-size="17" fill="#1f2328" text-anchor="start" font-weight="650" >A subagent can never have more access than its parent</text>
+<text x="24" y="52" font-size="13" fill="#6b7280" text-anchor="start" font-weight="400" >Each child inherits its parent's policy and adds one layer of restriction.</text>
+<rect x="24" y="76" width="712" height="172" rx="12" fill="#f8fafc" stroke="#1f2328" stroke-width="1.4"/>
+<text x="40" y="102" font-size="14" fill="#1f2328" text-anchor="start" font-weight="650" >Your policy</text>
+<text x="146.6" y="102" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400" >global settings, then project settings (stricter only)</text>
+<rect x="64" y="124" width="632" height="112" rx="12" fill="#eef1ff" stroke="#1b41ff" stroke-width="1.4"/>
+<text x="80" y="150" font-size="14" fill="#1f2328" text-anchor="start" font-weight="650" >Agent</text>
+<text x="135.0" y="150" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400" >runs under your policy</text>
+<rect x="104" y="172" width="552" height="52" rx="12" fill="#dde3ff" stroke="#1b41ff" stroke-width="1.4"/>
+<text x="120" y="198" font-size="14" fill="#1f2328" text-anchor="start" font-weight="650" >Subagent</text>
+<text x="200.8" y="198" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400" >parent's policy + one tightening layer · acts for the same user</text>
+</svg>

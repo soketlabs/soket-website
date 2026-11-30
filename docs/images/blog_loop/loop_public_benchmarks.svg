@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-label="Public benchmarks" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+<title>Public benchmarks</title>
+<rect width="760" height="200" fill="#ffffff"/>
+<text x="24" y="30" font-size="17" fill="#1f2328" text-anchor="start" font-weight="650" >Public benchmarks (v0.7.0, one run each, GLM 5.3)</text>
+<text x="24" y="52" font-size="13" fill="#6b7280" text-anchor="start" font-weight="400" >Higher is better. Early results; full details in the technical report.</text>
+<text x="150" y="86" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" >SWE-bench Lite, resolved of 300</text>
+<text x="140" y="117.0" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700" >Loop</text>
+<rect x="150" y="103" width="190" height="20" rx="3" fill="#f3f4f6"/>
+<rect x="150" y="103" width="171.0" height="20" rx="3" fill="#1b41ff"/>
+<text x="348" y="117.0" font-size="12" fill="#1b41ff" text-anchor="start" font-weight="700" >270 (90.0%)</text>
+<text x="140" y="147.0" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >Pi</text>
+<rect x="150" y="133" width="190" height="20" rx="3" fill="#f3f4f6"/>
+<rect x="150" y="133" width="173.5" height="20" rx="3" fill="#c4c9d2"/>
+<text x="348" y="147.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400" >274 (91.3%)</text>
+<text x="140" y="177.0" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >DeepSeek Harness</text>
+<rect x="150" y="163" width="190" height="20" rx="3" fill="#f3f4f6"/>
+<rect x="150" y="163" width="178.6" height="20" rx="3" fill="#c4c9d2"/>
+<text x="348" y="177.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400" >282 (94.0%)</text>
+<text x="460" y="86" font-size="12.5" fill="#1f2328" text-anchor="start" font-weight="600" >CyberGym, solved of 10</text>
+<rect x="460" y="103" width="190" height="20" rx="3" fill="#f3f4f6"/>
+<rect x="460" y="103" width="171.0" height="20" rx="3" fill="#1b41ff"/>
+<text x="658" y="117.0" font-size="12" fill="#1b41ff" text-anchor="start" font-weight="700" >9 of 10</text>
+<rect x="460" y="133" width="190" height="20" rx="3" fill="#f3f4f6"/>
+<rect x="460" y="133" width="171.0" height="20" rx="3" fill="#c4c9d2"/>
+<text x="658" y="147.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400" >9 of 10</text>
+<rect x="460" y="163" width="190" height="20" rx="3" fill="#f3f4f6"/>
+<rect x="460" y="163" width="171.0" height="20" rx="3" fill="#c4c9d2"/>
+<text x="658" y="177.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="400" >9 of 10</text>
+</svg>

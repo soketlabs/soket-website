@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="One turn of the agent loop" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+<title>One turn of the agent loop</title>
+<rect width="760" height="300" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+<text x="24" y="30" font-size="17" fill="#1f2328" text-anchor="start" font-weight="650" >One turn of the agent loop</text>
+<text x="24" y="52" font-size="13" fill="#6b7280" text-anchor="start" font-weight="400" >Every tool call the model asks for passes the permission gate before it runs.</text>
+<rect x="24" y="92" width="130" height="64" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="1.3"/><text x="89.0" y="121.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="650" >Model</text><text x="89.0" y="139.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="400" >asks for tools</text>
+<rect x="206" y="92" width="150" height="64" rx="10" fill="#eef1ff" stroke="#1b41ff" stroke-width="2"/><text x="281.0" y="121.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="650" >Permission gate</text><text x="281.0" y="139.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="400" >rules · hooks · mode</text>
+<rect x="408" y="92" width="150" height="64" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="1.3"/><text x="483.0" y="121.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="650" >Tool</text><text x="483.0" y="139.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="400" >on host or in sandbox</text>
+<rect x="610" y="92" width="126" height="64" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="1.3"/><text x="673.0" y="121.0" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="650" >Result</text><text x="673.0" y="139.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="400" >capped, then added</text>
+<line x1="154" y1="124" x2="204" y2="124" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="356" y1="124" x2="406" y2="124" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="558" y1="124" x2="608" y2="124" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="180" y="116" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="400" >call</text>
+<text x="382" y="116" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="400" >allow</text>
+<path d="M673,156 L673,212 L89,212 L89,158" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="470" y="206" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="400" >result goes back into the context; repeat until done</text>
+<rect x="196" y="252" width="170" height="40" rx="8" fill="#ffffff" stroke="#1b41ff" stroke-dasharray="4 3"/>
+<line x1="281" y1="158" x2="281" y2="250" stroke="#1b41ff" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="281" y="277" font-size="13" fill="#1b41ff" text-anchor="middle" font-weight="650" >Decision record</text>
+<text x="380" y="270" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" >written before the tool runs;</text>
+<text x="380" y="285" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" >deny or ask returns an error to the model</text>
+</svg>

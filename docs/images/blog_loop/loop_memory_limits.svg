@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" role="img" aria-label="Runs passed at each memory limit" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+<title>Runs passed at each memory limit</title>
+<rect width="760" height="414" fill="#ffffff"/>
+<text x="24" y="30" font-size="17" fill="#1f2328" text-anchor="start" font-weight="650" >Runs passed at each memory limit</text>
+<text x="24" y="52" font-size="13" fill="#6b7280" text-anchor="start" font-weight="400" >65 runs per harness and limit, one CPU each. Higher is better. Out-of-memory kills count as failures.</text>
+<text x="212.0" y="84" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600" >256 MiB</text>
+<text x="316.0" y="84" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600" >512 MiB</text>
+<text x="420.0" y="84" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600" >1024 MiB</text>
+<text x="524.0" y="84" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600" >2048 MiB</text>
+<text x="662" y="84" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600" >Killed for memory</text>
+<rect x="16" y="96" width="728" height="32" rx="6" fill="none" stroke="#1b41ff" stroke-width="1.6"/>
+<text x="148" y="116.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="700" >Loop</text>
+<rect x="163" y="99" width="98" height="26" rx="4" fill="rgba(27,65,255,0.91)"/>
+<text x="212.0" y="116.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >97%</text>
+<rect x="267" y="99" width="98" height="26" rx="4" fill="rgba(27,65,255,0.91)"/>
+<text x="316.0" y="116.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >97%</text>
+<rect x="371" y="99" width="98" height="26" rx="4" fill="rgba(27,65,255,0.82)"/>
+<text x="420.0" y="116.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >94%</text>
+<rect x="475" y="99" width="98" height="26" rx="4" fill="rgba(27,65,255,0.91)"/>
+<text x="524.0" y="116.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >97%</text>
+<text x="662" y="116.5" font-size="13" fill="#1b41ff" text-anchor="middle" font-weight="700" >0 of 260</text>
+<text x="148" y="148.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >DeepSeek Harness</text>
+<rect x="163" y="131" width="98" height="26" rx="4" fill="rgba(27,65,255,0.91)"/>
+<text x="212.0" y="148.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >97%</text>
+<rect x="267" y="131" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="316.0" y="148.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="371" y="131" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="420.0" y="148.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="475" y="131" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="524.0" y="148.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<text x="662" y="148.5" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="400" >2 of 260</text>
+<text x="148" y="180.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >OMP</text>
+<rect x="163" y="163" width="98" height="26" rx="4" fill="rgba(27,65,255,0.91)"/>
+<text x="212.0" y="180.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >97%</text>
+<rect x="267" y="163" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="316.0" y="180.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="371" y="163" width="98" height="26" rx="4" fill="rgba(27,65,255,0.94)"/>
+<text x="420.0" y="180.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >98%</text>
+<rect x="475" y="163" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="524.0" y="180.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<text x="662" y="180.5" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="400" >3 of 260</text>
+<text x="148" y="212.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >Goose</text>
+<rect x="163" y="195" width="98" height="26" rx="4" fill="rgba(27,65,255,0.82)"/>
+<text x="212.0" y="212.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >94%</text>
+<rect x="267" y="195" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="316.0" y="212.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="371" y="195" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="420.0" y="212.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="475" y="195" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="524.0" y="212.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<text x="662" y="212.5" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="400" >4 of 260</text>
+<text x="148" y="244.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >Pi</text>
+<rect x="163" y="227" width="98" height="26" rx="4" fill="rgba(27,65,255,0.77)"/>
+<text x="212.0" y="244.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >92%</text>
+<rect x="267" y="227" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="316.0" y="244.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="371" y="227" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="420.0" y="244.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="475" y="227" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="524.0" y="244.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<text x="662" y="244.5" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="400" >5 of 260</text>
+<text x="148" y="276.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >Cline</text>
+<rect x="163" y="259" width="98" height="26" rx="4" fill="#fee2e2"/>
+<text x="212.0" y="276.5" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="600" >0%  all killed</text>
+<rect x="267" y="259" width="98" height="26" rx="4" fill="rgba(27,65,255,0.94)"/>
+<text x="316.0" y="276.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >98%</text>
+<rect x="371" y="259" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="420.0" y="276.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="475" y="259" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="524.0" y="276.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<text x="662" y="276.5" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" >66 of 260</text>
+<text x="148" y="308.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >Kilo Code</text>
+<rect x="163" y="291" width="98" height="26" rx="4" fill="#fee2e2"/>
+<text x="212.0" y="308.5" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="600" >0%  all killed</text>
+<rect x="267" y="291" width="98" height="26" rx="4" fill="rgba(27,65,255,0.77)"/>
+<text x="316.0" y="308.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >92%</text>
+<rect x="371" y="291" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="420.0" y="308.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="475" y="291" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="524.0" y="308.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<text x="662" y="308.5" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" >70 of 260</text>
+<text x="148" y="340.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >Hermes</text>
+<rect x="163" y="323" width="98" height="26" rx="4" fill="#fee2e2"/>
+<text x="212.0" y="340.5" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="600" >0%  all killed</text>
+<rect x="267" y="323" width="98" height="26" rx="4" fill="rgba(27,65,255,0.65)"/>
+<text x="316.0" y="340.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >88%</text>
+<rect x="371" y="323" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="420.0" y="340.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<rect x="475" y="323" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="524.0" y="340.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<text x="662" y="340.5" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" >72 of 260</text>
+<text x="148" y="372.5" font-size="13" fill="#1f2328" text-anchor="end" font-weight="400" >OpenCode</text>
+<rect x="163" y="355" width="98" height="26" rx="4" fill="#fee2e2"/>
+<text x="212.0" y="372.5" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="600" >0%  all killed</text>
+<rect x="267" y="355" width="98" height="26" rx="4" fill="rgba(27,65,255,0.18)"/>
+<text x="316.0" y="372.5" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="600" >72%</text>
+<rect x="371" y="355" width="98" height="26" rx="4" fill="rgba(27,65,255,0.94)"/>
+<text x="420.0" y="372.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >98%</text>
+<rect x="475" y="355" width="98" height="26" rx="4" fill="rgba(27,65,255,1.00)"/>
+<text x="524.0" y="372.5" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="600" >100%</text>
+<text x="662" y="372.5" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" >83 of 260</text>
+</svg>
