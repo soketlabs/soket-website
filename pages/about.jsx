@@ -3,7 +3,7 @@ import SocialMeta from "@/components/SocialMeta";
 import MagneticBento from "@/components/MagneticBento";
 import SectionLabel from "@/components/sections/SectionLabel";
 import KolamDivider from "@/components/decorative/KolamDivider";
-import { contactEmails, officeAddress } from "@/data/contact";
+import { officeAddress } from "@/data/contact";
 import {
   ABOUT_HERO,
   ABOUT_WHY,
@@ -230,9 +230,9 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Locations */}
+        {/* Headquarters (the emails are already in the footer) */}
         <section className="py-16 lg:py-20">
-          <div className="container-content grid md:grid-cols-2 gap-10">
+          <div className="container-content">
             <div>
               <SectionLabel>// HEADQUARTERS</SectionLabel>
               <address className="not-italic text-base leading-relaxed">
@@ -251,22 +251,6 @@ export default function AboutPage() {
               >
                 View on Google Maps →
               </Link>
-            </div>
-            <div>
-              <SectionLabel>// CONTACT</SectionLabel>
-              <ul className="space-y-3">
-                {contactEmails.map(({ address, label }) => (
-                  <li key={address}>
-                    <span className="block text-sm text-muted">{label}</span>
-                    <Link
-                      href={`mailto:${address}`}
-                      className="text-base hover:text-soket-blue transition-colors"
-                    >
-                      {address}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>
