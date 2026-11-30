@@ -359,7 +359,7 @@ export const homeContent = {
       {
         title: "Company",
         links: [
-          { label: "About", href: "/project-eka" },
+          { label: "About", href: "/about" },
           { label: "Careers", href: "/careers/jobs" },
           { label: "Contact", href: "/contact" },
         ],

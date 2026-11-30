@@ -16,7 +16,7 @@ export const contactEmails = [
 export const officeAddress = {
   name: "Soket AI Labs",
   lines: [
-    "4th floor, Indicube Miniforest",
+    "4th floor, Indiqube Miniforest",
     "1st Main Rd, Sarakki Industrial Layout, Dollar Layout",
     "3rd Phase, J. P. Nagar",
     "Bengaluru, Karnataka 560078",
