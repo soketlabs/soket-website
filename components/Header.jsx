@@ -292,9 +292,11 @@ export default function Header() {
               >
                 {nav.earlyAccess.label}
               </Link>
+              {/* Hidden on narrow laptops (under 1280px), where the bar is
+                  full; Contact is still in the footer and the phone menu. */}
               <Link
                 href={nav.cta.href}
-                className="inline-flex items-center justify-center px-5 py-2.5 border border-ink text-ink hover:border-soket-blue hover:text-soket-blue transition-colors font-geist text-sm rounded-full"
+                className="hidden xl:inline-flex items-center justify-center px-5 py-2.5 border border-ink text-ink hover:border-soket-blue hover:text-soket-blue transition-colors font-geist text-sm rounded-full whitespace-nowrap"
               >
                 {nav.cta.label}
               </Link>
