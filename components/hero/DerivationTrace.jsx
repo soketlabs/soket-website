@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { homeContent } from "@/data/content";
+import { ProductCard } from "@/components/sections/ProductsSection";
 
 const useReducedMotion = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -36,7 +37,103 @@ const CheckIcon = ({ visible }) => (
   </span>
 );
 
-const DerivationTrace = () => {
+// A derivation slide (Finance, Cybersecurity, Legal): its steps appear one by
+// one, then the "Verified" line (or a button, if the slide has a `cta`).
+const TraceSlide = ({ example, visibleSteps, isComplete }) => {
+  const { cta } = example;
+
+  return (
+    <div className="flex flex-col h-full">
+      <div className="flex items-center gap-2 mb-4">
+        <span className="w-2 h-2 bg-emerald-400 shrink-0" aria-hidden="true" />
+        <span className="text-xs uppercase tracking-label text-white/60">
+          {example.domain}
+          {example.tag && (
+            <span className="text-white/40"> · {example.tag}</span>
+          )}
+        </span>
+      </div>
+
+      <p className="text-white/90 mb-5 sm:mb-6 text-xs sm:text-sm leading-relaxed break-words">
+        {example.problem}
+      </p>
+
+      <div className="space-y-2.5 mb-5 sm:mb-6">
+        {example.steps.map((step, index) => {
+          const isVisible = index < visibleSteps;
+          const showCheck = isVisible && step.verified;
+
+          return (
+            <div
+              key={index}
+              className={`flex items-start gap-2 sm:gap-3 transition-all duration-200 ${
+                isVisible ? "opacity-100" : "opacity-0"
+              }`}
+              style={{
+                transform: isVisible ? "translateY(0)" : "translateY(8px)",
+              }}
+            >
+              <span className="text-white/40 w-4 shrink-0 text-right">
+                {(index + 1).toString().padStart(2, "0")}
+              </span>
+              <span className="text-white/80 flex-1 min-w-0 break-words">
+                {step.text}
+              </span>
+              <CheckIcon visible={showCheck} />
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Extra height (the box is as tall as its tallest slide) goes here,
+          so the bottom line sits in the same place on every slide */}
+      <div className="flex-1" aria-hidden="true" />
+
+      <div
+        className={`pt-4 border-t border-white/20 min-h-[calc(3.25rem_+_1px)] flex flex-wrap items-center gap-2 transition-opacity duration-300 ${
+          isComplete ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {cta ? (
+          <Link
+            href={cta.href}
+            {...(cta.href.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            tabIndex={isComplete ? undefined : -1}
+            className="inline-flex items-center gap-2 h-9 bg-white text-ink px-4 font-geist text-xs sm:text-sm hover:bg-soket-blue hover:text-white transition-colors"
+          >
+            {cta.label}
+            <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          <>
+            <CheckIcon visible={isComplete} />
+            <span className="text-emerald-400 uppercase tracking-label text-xs font-medium">
+              Verified
+            </span>
+            <span className="text-white/40">·</span>
+            <span className="text-white/60 text-xs">
+              {example.summary.steps} steps
+            </span>
+            <span className="text-white/40">·</span>
+            <span className="text-white/60 text-xs">
+              sources: {example.summary.sources}
+            </span>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// Slides with `card: true` show the EKA-1 product card (data/content.js
+// products.items[0]); its details appear one by one, then its links.
+const cardProduct = homeContent.products.items[0];
+const stepCount = (example) =>
+  example.card ? cardProduct.details.length : example.steps.length;
+
+const DerivationTrace = ({ className = "" }) => {
   const { examples } = homeContent.derivationTrace;
   const prefersReducedMotion = useReducedMotion();
 
@@ -44,12 +141,7 @@ const DerivationTrace = () => {
   const [visibleSteps, setVisibleSteps] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
 
-  const currentExample = examples[currentExampleIndex];
-  const totalSteps = currentExample.steps.length;
-  // Slides with fewer lines get blank space at the bottom, so the box keeps
-  // the same height on every slide and the page doesn't jump.
-  const maxSteps = Math.max(...examples.map((example) => example.steps.length));
-  const { cta } = currentExample;
+  const totalSteps = stepCount(examples[currentExampleIndex]);
 
   const resetAnimation = useCallback(() => {
     setVisibleSteps(0);
@@ -90,7 +182,7 @@ const DerivationTrace = () => {
   }, [examples.length, resetAnimation, prefersReducedMotion]);
 
   return (
-    <div className="bg-ink text-white p-5 sm:p-6 lg:p-8 font-geist-mono text-xs sm:text-sm relative">
+    <div className={`bg-ink text-white p-5 sm:p-6 lg:p-8 font-geist-mono text-xs sm:text-sm relative flex flex-col ${className}`}>
       <div
         className="absolute top-0 right-0 w-20 h-20 sm:w-24 sm:h-24 opacity-20 pointer-events-none"
         style={{
@@ -101,94 +193,38 @@ const DerivationTrace = () => {
         aria-hidden="true"
       />
 
-      <div className="flex items-center gap-2 mb-4">
-        <span className="w-2 h-2 bg-emerald-400 shrink-0" aria-hidden="true" />
-        <span className="text-xs uppercase tracking-label text-white/60">
-          {currentExample.domain}
-          {currentExample.tag && (
-            <span className="text-white/40"> · {currentExample.tag}</span>
-          )}
-        </span>
-      </div>
-
-      <p className="text-white/90 mb-5 sm:mb-6 text-xs sm:text-sm leading-relaxed break-words">
-        {currentExample.problem}
-      </p>
-
-      <div className="space-y-2.5 mb-5 sm:mb-6">
-        {currentExample.steps.map((step, index) => {
-          const isVisible = index < visibleSteps;
-          const showCheck = isVisible && step.verified;
+      {/* All slides share one grid cell, so the box is as tall as the
+          tallest slide and doesn't change height between slides. Only the
+          current slide is visible. */}
+      <div className="grid flex-1">
+        {examples.map((example, index) => {
+          const isCurrent = index === currentExampleIndex;
+          const shownSteps = isCurrent ? visibleSteps : 0;
+          const complete = isCurrent && isComplete;
 
           return (
             <div
-              key={index}
-              className={`flex items-start gap-2 sm:gap-3 transition-all duration-200 ${
-                isVisible ? "opacity-100" : "opacity-0"
-              }`}
-              style={{
-                transform: isVisible ? "translateY(0)" : "translateY(8px)",
-              }}
+              key={example.domain}
+              className={`col-start-1 row-start-1 min-w-0 ${isCurrent ? "" : "invisible"}`}
+              aria-hidden={isCurrent ? undefined : true}
             >
-              <span className="text-white/40 w-4 shrink-0 text-right">
-                {(index + 1).toString().padStart(2, "0")}
-              </span>
-              <span className="text-white/80 flex-1 min-w-0 break-words">
-                {step.text}
-              </span>
-              <CheckIcon visible={showCheck} />
+              {example.card ? (
+                <ProductCard
+                  product={cardProduct}
+                  bare
+                  visibleCount={shownSteps}
+                  linksVisible={complete}
+                />
+              ) : (
+                <TraceSlide
+                  example={example}
+                  visibleSteps={shownSteps}
+                  isComplete={complete}
+                />
+              )}
             </div>
           );
         })}
-
-        {/* Blank lines so shorter slides keep the box's height and the
-            bottom row (Verified / button) stays in the same place */}
-        {Array.from({ length: maxSteps - totalSteps }, (_, index) => (
-          <div
-            key={`blank-${index}`}
-            className="invisible flex items-start gap-2 sm:gap-3"
-            aria-hidden="true"
-          >
-            <span className="w-4 shrink-0">00</span>
-            <span className="flex-1 min-w-0">&nbsp;</span>
-            <CheckIcon visible={false} />
-          </div>
-        ))}
-      </div>
-
-      <div
-        className={`pt-4 border-t border-white/20 min-h-[calc(3.25rem_+_1px)] flex flex-wrap items-center gap-2 transition-opacity duration-300 ${
-          isComplete ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        {cta ? (
-          <Link
-            href={cta.href}
-            {...(cta.href.startsWith("http")
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-            tabIndex={isComplete ? undefined : -1}
-            className="inline-flex items-center gap-2 h-9 bg-white text-ink px-4 font-geist text-xs sm:text-sm hover:bg-soket-blue hover:text-white transition-colors"
-          >
-            {cta.label}
-            <span aria-hidden="true">→</span>
-          </Link>
-        ) : (
-          <>
-            <CheckIcon visible={isComplete} />
-            <span className="text-emerald-400 uppercase tracking-label text-xs font-medium">
-              Verified
-            </span>
-            <span className="text-white/40">·</span>
-            <span className="text-white/60 text-xs">
-              {currentExample.summary.steps} steps
-            </span>
-            <span className="text-white/40">·</span>
-            <span className="text-white/60 text-xs">
-              sources: {currentExample.summary.sources}
-            </span>
-          </>
-        )}
       </div>
 
       <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">

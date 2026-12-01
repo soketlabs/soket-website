@@ -71,15 +71,13 @@ export const homeContent = {
 
   derivationTrace: {
     // The black box on the right of the home page. Slides show in this order.
-    // The EKA-1 slide shows its specs one by one, then a Hugging Face button
-    // (`cta`) instead of the "Verified" line.
+    // `card: true` shows the EKA-1 product card (products.items[0] below):
+    // its details appear one by one, then its links. (Swapped 2026-12-01 with
+    // the 4-line EKA-1 box, which is now in the Products section.)
     examples: [
       {
         domain: EKA1.name,
-        tag: EKA1.tagline,
-        problem: EKA1.summary,
-        steps: EKA1.specs.map((text) => ({ text, verified: true })),
-        cta: EKA1.huggingFace,
+        card: true,
       },
       {
         domain: "Finance",
