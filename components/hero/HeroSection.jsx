@@ -1,14 +1,29 @@
 import Link from "next/link";
 import { homeContent } from "@/data/content";
 import DerivationTrace from "./DerivationTrace";
+import LaunchBanner from "./LaunchBanner";
 import AshokaChakra from "@/components/icons/AshokaChakra";
 
 const HeroSection = () => {
-  const { hero } = homeContent;
+  const { hero, launchBanner } = homeContent;
 
   return (
-    <section className="section-gap bg-paper">
+    // With the launch banner, it sits in the space under the menu bar (less
+    // top padding) and the headline and black box move down below it.
+    <section
+      className={
+        launchBanner
+          ? "pt-8 sm:pt-10 lg:pt-12 pb-[48px] sm:pb-[72px] lg:pb-[120px] bg-paper"
+          : "section-gap bg-paper"
+      }
+    >
       <div className="container-content">
+        {launchBanner && (
+          <div className="mb-10 sm:mb-14 lg:mb-20">
+            <LaunchBanner />
+          </div>
+        )}
+
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Content */}
           <div className="lg:col-span-6 xl:col-span-5">

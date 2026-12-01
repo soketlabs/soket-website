@@ -69,6 +69,23 @@ export const homeContent = {
     ],
   },
 
+  // TEMPORARY EKA-1 launch banner at the top of the home page, above the
+  // headline (added 2026-12-01; built in the site's style from the team's
+  // "EKA-1_Live_Banner.mp4"). To remove it, set launchBanner to null.
+  launchBanner: {
+    label: "Live now · 01.12.2026",
+    logo: "/images/brand/eka-1-logo.svg",
+    name: "EKA-1",
+    // Shown after the EKA-1 logo, one at a time, changing every 3.5 s.
+    phrases: ["is live.", "ready to get to work.", "open weights, out now."],
+    subline: "Designed and trained from scratch in India.",
+    number: "01",
+    links: [
+      { label: "Hugging Face", href: EKA1.huggingFace.href, primary: true },
+      { label: "Announcement", href: "/news/eka-1-launch-and-seed-round" },
+    ],
+  },
+
   derivationTrace: {
     // The black box on the right of the home page. Slides show in this order.
     // `card: true` shows the EKA-1 product card (products.items[0] below):
