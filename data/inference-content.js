@@ -47,7 +47,7 @@ export const INFERENCE_FEATURES = [
 export const SUPPORTED_MODELS = [
   {
     category: "EKA Models",
-    models: ["EKA-Math", "EKA-Code", "EKA-Reasoning", "Pragna-1B", "Dhrith ASR"],
+    models: ["EKA-1", "Pragna-1B", "Dhrith ASR"],
   },
   {
     category: "Open Source",

@@ -32,28 +32,34 @@ const PrinciplesSection = () => {
           ))}
         </div>
 
-        {/* Link */}
-        <Link
-          href={principles.link.href}
-          className="inline-flex items-center gap-2 font-geist-mono text-xs uppercase tracking-label text-ink hover:text-soket-blue transition-colors group"
-        >
-          {principles.link.label}
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            className="transition-transform group-hover:translate-x-1"
+        {/* Link, or plain text when it has no page yet (href: null) */}
+        {principles.link.href ? (
+          <Link
+            href={principles.link.href}
+            className="inline-flex items-center gap-2 font-geist-mono text-xs uppercase tracking-label text-ink hover:text-soket-blue transition-colors group"
           >
-            <path
-              d="M3 8H13M13 8L9 4M13 8L9 12"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Link>
+            {principles.link.label}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              className="transition-transform group-hover:translate-x-1"
+            >
+              <path
+                d="M3 8H13M13 8L9 4M13 8L9 12"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+        ) : (
+          <p className="font-geist-mono text-xs uppercase tracking-label text-ink">
+            {principles.link.label}
+          </p>
+        )}
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MagneticBento from "@/components/MagneticBento";
 import SectionLabel from "@/components/sections/SectionLabel";
+import { EKA1 } from "@/data/eka-1";
 
 const CAPABILITIES = [
   {
@@ -14,7 +15,7 @@ const CAPABILITIES = [
     number: "02",
     title: "Code",
     description:
-      "Multi-language code generation, debugging, and optimization across 20+ programming languages.",
+      "Multi-language code generation, debugging, and optimization across 40+ programming languages.",
   },
   {
     number: "03",
@@ -26,7 +27,7 @@ const CAPABILITIES = [
     number: "04",
     title: "Multilingual",
     description:
-      "22 Indian languages, 20+ Global South languages, and English — sovereign text and speech with curated data and tokenization.",
+      "22 Indian languages, 40+ Global South languages, and English — sovereign text and speech with curated data and tokenization.",
   },
 ];
 
@@ -47,7 +48,7 @@ const RESOURCES = [
     detail: "Frontier-scale architecture in training",
   },
   {
-    value: "60+",
+    value: "100+",
     label: "Languages",
     detail: "Indian, Global South, and programming",
   },
@@ -111,12 +112,12 @@ const LANGUAGE_GROUPS = [
       "Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Odia, Punjabi, Assamese, Urdu, Sanskrit",
   },
   {
-    label: "20+ Global South languages",
+    label: "40+ Global South languages",
     examples:
       "Arabic, Indonesian, Thai, Vietnamese, Burmese, Kazakh, Portuguese, Spanish",
   },
   {
-    label: "20+ programming languages",
+    label: "40+ programming languages",
     examples: "Python, Rust, Go, TypeScript, C++, Java, SQL, Julia",
   },
 ];
@@ -139,12 +140,31 @@ const RELEASES = [
   },
 ];
 
+// The button under the page's heading. Its Hugging Face link is set in
+// data/eka-1.js. (The technical report and blog buttons were removed on
+// 2026-12-01: neither is coming for now.) Links to other sites (https://...)
+// open in a new tab.
+const EKA_HERO_LINKS = [
+  { label: "Open weights on Hugging Face", href: EKA1.huggingFace.href },
+];
+
+const externalProps = (href) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
 export default function ProjectEkaPage() {
   return (
     <div className="bg-paper text-ink">
       {/* Hero */}
       <section className="section-gap text-center">
         <div className="container-content">
+          <Image
+            priority
+            src="/images/brand/eka-1-logo.svg"
+            alt="EKA-1"
+            width={922}
+            height={302}
+            className="h-12 md:h-14 w-auto mx-auto mb-8"
+          />
           <p className="font-geist-mono text-xs uppercase tracking-label text-muted mb-4">
             // PROJECT EKA
           </p>
@@ -164,24 +184,75 @@ export default function ProjectEkaPage() {
             multilingual AI for Indian and Global South languages.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/early-access"
-              className="inline-flex items-center justify-center px-6 py-3 bg-ink text-white font-geist text-sm hover:bg-soket-blue transition-colors"
-            >
-              Get early access
-            </Link>
-            <Link
-              href="/careers/jobs"
-              className="inline-flex items-center justify-center px-6 py-3 border border-ink text-ink font-geist text-sm hover:border-soket-blue hover:text-soket-blue transition-colors"
-            >
-              View open roles
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-6 py-3 border border-ink text-ink font-geist text-sm hover:border-soket-blue hover:text-soket-blue transition-colors"
-            >
-              Talk to us
-            </Link>
+            {EKA_HERO_LINKS.map(({ label, href }, index) => (
+              <Link
+                key={label}
+                href={href}
+                {...(href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className={`inline-flex items-center justify-center gap-2 px-6 py-3 font-geist text-sm transition-colors ${
+                  index === 0
+                    ? "bg-ink text-white hover:bg-soket-blue"
+                    : "border border-ink text-ink hover:border-soket-blue hover:text-soket-blue"
+                }`}
+              >
+                {label}
+                <span aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EKA-1 release: the model's specs and the Hugging Face button */}
+      <section className="section-gap border-t border-hairline">
+        <div className="container-content">
+          <div className="relative bg-ink text-white p-6 sm:p-8 lg:p-10 grid gap-8 lg:grid-cols-12 lg:gap-12 lg:items-center">
+            <div
+              className="absolute top-0 right-0 w-24 h-24 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px)",
+                backgroundSize: "8px 8px",
+              }}
+              aria-hidden="true"
+            />
+            <div className="lg:col-span-5 flex flex-col items-start">
+              <div className="flex flex-wrap items-center gap-3 mb-5">
+                <span className="font-geist-mono text-[10px] uppercase tracking-label px-2 py-1 bg-soket-blue text-white">
+                  Available now
+                </span>
+                <span className="font-geist-mono text-xs uppercase tracking-label text-white/50">
+                  Released {EKA1.released}
+                </span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-medium tracking-tight mb-2">
+                {EKA1.name}
+              </h2>
+              <p className="text-white/70 mb-1">{EKA1.tagline}</p>
+              <p className="font-geist-mono text-xs text-white/50 mb-8">
+                {EKA1.summary}
+              </p>
+              <Link
+                href={EKA1.huggingFace.href}
+                {...externalProps(EKA1.huggingFace.href)}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-ink font-geist text-sm hover:bg-soket-blue hover:text-white transition-colors"
+              >
+                {EKA1.huggingFace.label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <ul className="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-white/15 border border-white/15">
+              {EKA1.specs.map((spec, index) => (
+                <li key={spec} className="bg-ink p-5 lg:p-6 min-w-0">
+                  <span className="block font-geist-mono text-xs text-white/40 mb-2">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="block text-base text-white">{spec}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -280,7 +351,7 @@ export default function ProjectEkaPage() {
           </p>
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 mb-12">
             <h2 className="lg:col-span-5 text-3xl md:text-4xl lg:text-h2 font-medium tracking-tight">
-              60+ languages — not an afterthought
+              100+ languages — not an afterthought
             </h2>
             <p className="lg:col-span-7 text-white/70 leading-relaxed self-end">
               Most frontier labs optimize for English. EKA runs two parallel

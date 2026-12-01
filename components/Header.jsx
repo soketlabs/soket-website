@@ -290,9 +290,13 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-3">
               <Link
                 href={nav.earlyAccess.href}
-                className="inline-flex items-center justify-center px-5 py-2.5 bg-ink text-white hover:bg-soket-blue transition-colors font-geist text-sm rounded-full"
+                {...(nav.earlyAccess.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-ink text-white hover:bg-soket-blue transition-colors font-geist text-sm rounded-full whitespace-nowrap"
               >
                 {nav.earlyAccess.label}
+                <span aria-hidden="true">↗</span>
               </Link>
               {/* Hidden on narrow laptops (under 1280px), where the bar is
                   full; Contact is still in the footer and the phone menu. */}
@@ -407,10 +411,14 @@ export default function Header() {
               <div className="pt-4 border-t border-hairline mt-4 space-y-3">
                 <Link
                   href={nav.earlyAccess.href}
-                  className="inline-flex items-center justify-center w-full px-5 py-3 bg-ink text-white hover:bg-soket-blue transition-colors font-geist"
+                  {...(nav.earlyAccess.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="inline-flex items-center justify-center gap-1.5 w-full px-5 py-3 bg-ink text-white hover:bg-soket-blue transition-colors font-geist"
                   onClick={closeMobileMenu}
                 >
                   {nav.earlyAccess.label}
+                  <span aria-hidden="true">↗</span>
                 </Link>
                 <Link
                   href={nav.cta.href}

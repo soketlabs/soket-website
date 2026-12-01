@@ -77,6 +77,31 @@ const ProductCard = ({ product, isFirst }) => {
         {product.description}
       </p>
 
+      {/* Details (label / value pairs) */}
+      {product.details && (
+        <dl
+          className={`grid grid-cols-2 gap-x-6 gap-y-3 mb-6 pt-4 border-t ${
+            isPrimary ? "" : "border-hairline"
+          }`}
+          style={isPrimary ? { borderTopColor: "rgba(255, 255, 255, 0.15)" } : undefined}
+        >
+          {product.details.map(({ label, value }) => (
+            <div key={label}>
+              <dt
+                className={`font-geist-mono text-[10px] uppercase tracking-label mb-1 ${
+                  isPrimary ? "text-white/50" : "text-muted"
+                }`}
+              >
+                {label}
+              </dt>
+              <dd className={`text-sm ${isPrimary ? "text-white" : "text-ink"}`}>
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       {/* Spec Line */}
       <p
         className={`font-geist-mono text-xs uppercase tracking-label mb-6 ${
@@ -86,32 +111,40 @@ const ProductCard = ({ product, isFirst }) => {
         {product.spec}
       </p>
 
-      {/* Link */}
-      <Link
-        href={product.link.href}
-        className={`inline-flex items-center gap-2 font-geist-mono text-xs uppercase tracking-label transition-colors group ${
-          isPrimary
-            ? "text-white hover:text-soket-blue"
-            : "text-ink hover:text-soket-blue"
-        }`}
-      >
-        {product.link.label}
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          className="transition-transform group-hover:translate-x-1"
-        >
-          <path
-            d="M3 8H13M13 8L9 4M13 8L9 12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </Link>
+      {/* Links: one (link) or several (links) */}
+      <div className="flex flex-col items-start gap-3">
+        {(product.links || [product.link]).map(({ label, href }) => (
+          <Link
+            key={label}
+            href={href}
+            {...(href.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            className={`inline-flex items-center gap-2 font-geist-mono text-xs uppercase tracking-label transition-colors group ${
+              isPrimary
+                ? "text-white hover:text-soket-blue"
+                : "text-ink hover:text-soket-blue"
+            }`}
+          >
+            {label}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              className="transition-transform group-hover:translate-x-1"
+            >
+              <path
+                d="M3 8H13M13 8L9 4M13 8L9 12"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };

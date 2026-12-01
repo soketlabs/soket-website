@@ -1,6 +1,8 @@
 // Centralized content for the Soket.ai home page
 // Edit copy here for easy updates
 
+import { EKA1 } from "./eka-1";
+
 export const homeContent = {
   meta: {
     title: "Soket AI — Frontier AI for mission-critical work",
@@ -26,30 +28,27 @@ export const homeContent = {
       { label: "Careers", href: "/careers/jobs" },
     ],
     console: { label: "Console", href: "https://console.soket.ai" },
-    earlyAccess: { label: "Early access", href: "/early-access" },
+    // Black button at the top right (was "Early access" → /early-access, the
+    // EKA-1 waitlist). Its link is EKA-1's Hugging Face link, set in data/eka-1.js.
+    earlyAccess: { label: "EKA-1 open weights", href: EKA1.huggingFace.href },
     cta: { label: "Talk to us", href: "/contact" },
     // Top announcement bar: shows these in order, each for `duration` seconds.
     // `dismissible` messages get a close (×) button. Closing is remembered in the
     // visitor's browser and hides every dismissible message; the rest keep showing.
     banners: [
       {
+        text: "EKA-1 is live, with open weights.",
+        cta: "Get it on Hugging Face",
+        // EKA-1's Hugging Face link, set in data/eka-1.js.
+        href: EKA1.huggingFace.href,
+        // Shown longer than the Loop message (user's request, 2026-12-01).
+        duration: 10,
+      },
+      {
         text: "New: Loop, an open-source agentic harness. Fastest median task time of 9 harnesses we benchmarked.",
         cta: "Try Loop",
         href: "https://loop.soket.ai/introduction",
         duration: 6,
-      },
-      {
-        text: "Waitlist and early access for EKA-1 are now open.",
-        cta: "Join the waitlist",
-        href: "/early-access",
-        duration: 5,
-      },
-      {
-        text: "We're hiring researchers and engineers.",
-        cta: "See open roles",
-        href: "/careers/jobs",
-        duration: 4,
-        dismissible: true,
       },
     ],
   },
@@ -60,7 +59,8 @@ export const homeContent = {
     subline:
       "We research and build models and agents that are trusted, auditable, safe, ethical and efficient. Then we give you the whole stack to run them under your control.",
     cta1: { label: "Explore our research", href: "/project-eka" },
-    cta2: { label: "Talk to us", href: "/contact" },
+    // EKA-1's Hugging Face link, set in data/eka-1.js.
+    cta2: { label: "EKA-1 open weights", href: EKA1.huggingFace.href },
     proofStrip: [
       { label: "SELECTED LAB", value: "INDIAAI MISSION" },
       { label: null, value: "1,536 × H100" },
@@ -70,7 +70,17 @@ export const homeContent = {
   },
 
   derivationTrace: {
+    // The black box on the right of the home page. Slides show in this order.
+    // The EKA-1 slide shows its specs one by one, then a Hugging Face button
+    // (`cta`) instead of the "Verified" line.
     examples: [
+      {
+        domain: EKA1.name,
+        tag: EKA1.tagline,
+        problem: EKA1.summary,
+        steps: EKA1.specs.map((text) => ({ text, verified: true })),
+        cta: EKA1.huggingFace,
+      },
       {
         domain: "Finance",
         problem: "Verify: Q3 revenue variance exceeds 5% threshold",
@@ -157,13 +167,18 @@ export const homeContent = {
     items: [
       {
         number: "01",
-        name: "Project EKA",
-        subtitle: "foundation models",
-        tag: "IN TRAINING",
+        name: "EKA-1",
+        subtitle: EKA1.summary,
+        tag: "OPEN WEIGHTS",
         description:
-          "Sovereign models for math, code and reasoning, fluent in 60+ Indian, Global South and programming languages.",
-        spec: "EKA-26B CODE & REASONING (COMING SOON)",
-        link: { label: "Explore Project EKA", href: "/project-eka" },
+          "Sovereign model for math, code and reasoning, fluent in 100+ Indian, Global South and programming languages.",
+        // EKA-1's details and links are set in data/eka-1.js.
+        details: EKA1.details,
+        spec: "EKA-1 · CODE & REASONING · AVAILABLE NOW",
+        links: [
+          EKA1.huggingFace,
+          { label: "Explore Project EKA", href: "/project-eka" },
+        ],
         primary: true,
       },
       {
@@ -268,7 +283,9 @@ export const homeContent = {
           "Optimized architectures and tuned kernels: more capability per GPU-hour and per watt.",
       },
     ],
-    link: { label: "Our approach to trust & safety (SOON)", href: "#" },
+    // href: null shows the line as plain text (not clickable) until the
+    // trust & safety page exists; then put its address here.
+    link: { label: "Our approach to trust & safety (SOON)", href: null },
   },
 
   research: {

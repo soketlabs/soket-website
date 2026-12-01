@@ -16,6 +16,14 @@ export const NEWS_ITEMS = [
   {
     // date and source are optional and show at the top left;
     // year (optional) shows at the top right.
+    date: "December 1, 2026",
+    title: "Soket AI raises $27M Seed Round to build frontier AI from India",
+    description:
+      "Soket AI launches the open weights of EKA-1, its 26-billion-parameter foundation model, designed and trained in India, and sets its sights on frontier scale.",
+    href: "/news/eka-1-launch-and-seed-round",
+    span: 2,
+  },
+  {
     date: "October 16, 2026",
     title: "Soket AI unveils LOOP Harness to advance India's frontier AI capabilities",
     description:

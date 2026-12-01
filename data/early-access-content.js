@@ -1,3 +1,6 @@
+// NOT USED since 2026-12-01: the waitlist is closed and /early-access
+// forwards to /project-eka (pages/early-access.jsx). Kept only so the form
+// can be brought back from here if ever needed.
 export const WAITLIST_ENDPOINT =
   process.env.NEXT_PUBLIC_WAITLIST_ENDPOINT ||
   "https://api.soket.ai/api/v1/waitlist/eka";

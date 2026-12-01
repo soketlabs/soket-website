@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { homeContent } from "@/data/content";
 
 const useReducedMotion = () => {
@@ -45,6 +46,10 @@ const DerivationTrace = () => {
 
   const currentExample = examples[currentExampleIndex];
   const totalSteps = currentExample.steps.length;
+  // Slides with fewer lines get blank space at the bottom, so the box keeps
+  // the same height on every slide and the page doesn't jump.
+  const maxSteps = Math.max(...examples.map((example) => example.steps.length));
+  const { cta } = currentExample;
 
   const resetAnimation = useCallback(() => {
     setVisibleSteps(0);
@@ -100,6 +105,9 @@ const DerivationTrace = () => {
         <span className="w-2 h-2 bg-emerald-400 shrink-0" aria-hidden="true" />
         <span className="text-xs uppercase tracking-label text-white/60">
           {currentExample.domain}
+          {currentExample.tag && (
+            <span className="text-white/40"> · {currentExample.tag}</span>
+          )}
         </span>
       </div>
 
@@ -132,25 +140,55 @@ const DerivationTrace = () => {
             </div>
           );
         })}
+
+        {/* Blank lines so shorter slides keep the box's height and the
+            bottom row (Verified / button) stays in the same place */}
+        {Array.from({ length: maxSteps - totalSteps }, (_, index) => (
+          <div
+            key={`blank-${index}`}
+            className="invisible flex items-start gap-2 sm:gap-3"
+            aria-hidden="true"
+          >
+            <span className="w-4 shrink-0">00</span>
+            <span className="flex-1 min-w-0">&nbsp;</span>
+            <CheckIcon visible={false} />
+          </div>
+        ))}
       </div>
 
       <div
-        className={`pt-4 border-t border-white/20 flex flex-wrap items-center gap-2 transition-opacity duration-300 ${
-          isComplete ? "opacity-100" : "opacity-0"
+        className={`pt-4 border-t border-white/20 min-h-[calc(3.25rem_+_1px)] flex flex-wrap items-center gap-2 transition-opacity duration-300 ${
+          isComplete ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
-        <CheckIcon visible={isComplete} />
-        <span className="text-emerald-400 uppercase tracking-label text-xs font-medium">
-          Verified
-        </span>
-        <span className="text-white/40">·</span>
-        <span className="text-white/60 text-xs">
-          {currentExample.summary.steps} steps
-        </span>
-        <span className="text-white/40">·</span>
-        <span className="text-white/60 text-xs">
-          sources: {currentExample.summary.sources}
-        </span>
+        {cta ? (
+          <Link
+            href={cta.href}
+            {...(cta.href.startsWith("http")
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            tabIndex={isComplete ? undefined : -1}
+            className="inline-flex items-center gap-2 h-9 bg-white text-ink px-4 font-geist text-xs sm:text-sm hover:bg-soket-blue hover:text-white transition-colors"
+          >
+            {cta.label}
+            <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          <>
+            <CheckIcon visible={isComplete} />
+            <span className="text-emerald-400 uppercase tracking-label text-xs font-medium">
+              Verified
+            </span>
+            <span className="text-white/40">·</span>
+            <span className="text-white/60 text-xs">
+              {currentExample.summary.steps} steps
+            </span>
+            <span className="text-white/40">·</span>
+            <span className="text-white/60 text-xs">
+              sources: {currentExample.summary.sources}
+            </span>
+          </>
+        )}
       </div>
 
       <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">

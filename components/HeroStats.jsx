@@ -40,7 +40,7 @@ const CELLS = [
   {
     theme: "gray",
     decoration: "rings",
-    title: "22 · 20+ · 20+",
+    title: "22 · 40+ · 40+",
     description: "Indian, Global South and programming languages",
     languages: true,
   },

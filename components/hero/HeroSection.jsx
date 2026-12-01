@@ -37,9 +37,13 @@ const HeroSection = () => {
               </Link>
               <Link
                 href={hero.cta2.href}
-                className="inline-flex items-center justify-center px-6 py-3 border border-ink text-ink font-geist text-sm hover:border-soket-blue hover:text-soket-blue transition-colors"
+                {...(hero.cta2.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-ink text-ink font-geist text-sm hover:border-soket-blue hover:text-soket-blue transition-colors"
               >
                 {hero.cta2.label}
+                <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </div>
