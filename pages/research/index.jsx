@@ -86,9 +86,6 @@ export default function ResearchPage() {
           </div>
         </section>
 
-        {/* Kolam Divider */}
-        <KolamDivider />
-
         {/* Recent Publications */}
         <section className="py-16 lg:py-20 border-t border-hairline">
           <div className="container-content">

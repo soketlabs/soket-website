@@ -116,8 +116,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <KolamDivider />
-
         {/* How we build */}
         <section className="section-gap border-t border-hairline">
           <div className="container-content">

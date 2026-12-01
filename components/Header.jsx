@@ -213,11 +213,13 @@ export default function Header() {
             >
               <Image
                 priority
-                src="/images/Soket-Logo.svg"
+                src="/images/brand/soket-logo.svg"
                 alt="Soket AI"
-                width={120}
-                height={28}
-                className="h-7 w-auto"
+                width={910}
+                height={193}
+                // The logo file has a thin blank strip on its left; the
+                // shift lines the visible logo up with the page text.
+                className="h-[34px] w-auto -translate-x-[3.5px]"
               />
             </Link>
 

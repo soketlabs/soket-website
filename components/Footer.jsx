@@ -40,11 +40,13 @@ const Footer = () => {
           <div className="lg:col-span-4">
             <Link href="/" className="inline-block mb-4">
               <Image
-                src="/images/Soket-Logo.svg"
+                src="/images/brand/soket-logo.svg"
                 alt="Soket AI"
-                width={100}
-                height={24}
-                className="h-6 w-auto"
+                width={910}
+                height={193}
+                // The logo file has a thin blank strip on its left; the
+                // shift lines the visible logo up with the text below it.
+                className="h-[29px] w-auto -translate-x-[3px]"
               />
             </Link>
             <p className="text-sm text-muted max-w-xs">
@@ -64,6 +66,9 @@ const Footer = () => {
                     <li key={link.label}>
                       <Link
                         href={link.href}
+                        {...(link.href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
                         className="text-sm text-ink hover:text-soket-blue transition-colors"
                       >
                         {link.label}
