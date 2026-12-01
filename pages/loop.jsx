@@ -20,9 +20,10 @@ export default function LoopPage() {
 
       <main className="bg-paper text-ink">
         {/* Hero */}
-        {/* Bottom padding matches .section-gap (48 / 72 / 120 px) so the gap
-            to Features is the same as between other sections. */}
-        <section className="pt-16 sm:pt-24 lg:pt-32 pb-[48px] sm:pb-[72px] lg:pb-[120px] text-center">
+        {/* Bottom padding matches .section-gap (40 / 60 / 96 px, in
+            styles/globals.scss) so the gap to Features is the same as
+            between other sections. */}
+        <section className="pt-16 sm:pt-24 lg:pt-32 pb-[40px] sm:pb-[60px] lg:pb-[96px] text-center">
           <div className="container-content">
             <div className="flex items-center justify-center gap-4 mb-8">
               <Image

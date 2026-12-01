@@ -26,7 +26,9 @@ export default function AboutPage() {
 
       <main className="bg-paper text-ink">
         {/* Hero */}
-        <section className="section-gap text-center">
+        {/* No bottom padding: the ◇ divider below and the next section's
+            padding already make the gap (same as the home page) */}
+        <section className="section-gap !pb-0 text-center">
           <div className="container-content">
             <p className="font-geist-mono text-xs uppercase tracking-label text-muted mb-4">
               {ABOUT_HERO.label}

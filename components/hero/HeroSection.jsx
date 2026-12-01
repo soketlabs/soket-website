@@ -10,11 +10,14 @@ const HeroSection = () => {
   return (
     // With the launch banner, it sits in the space under the menu bar (less
     // top padding) and the headline and black box move down below it.
+    // No bottom padding: the ◇ divider (pages/index.jsx) and the next
+    // section's own padding already make the gap under the numbers strip,
+    // which then matches the gap between the other sections (2026-12-01).
     <section
       className={
         launchBanner
-          ? "pt-8 sm:pt-10 lg:pt-12 pb-[48px] sm:pb-[72px] lg:pb-[120px] bg-paper"
-          : "section-gap bg-paper"
+          ? "pt-8 sm:pt-10 lg:pt-12 pb-0 bg-paper"
+          : "pt-[40px] sm:pt-[60px] lg:pt-[96px] pb-0 bg-paper"
       }
     >
       <div className="container-content">

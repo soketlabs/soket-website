@@ -70,19 +70,21 @@ body {
   border-right: 1px solid #E4E4E0;
 }
 
-// Section spacing
+// Section spacing (reduced about 20% on 2026-12-01, was 48 / 72 / 120 px).
+// components/hero/HeroSection.jsx and pages/loop.jsx copy these numbers;
+// change them there too.
 .section-gap {
-  padding-top: 48px;
-  padding-bottom: 48px;
-  
+  padding-top: 40px;
+  padding-bottom: 40px;
+
   @media (min-width: 640px) {
-    padding-top: 72px;
-    padding-bottom: 72px;
+    padding-top: 60px;
+    padding-bottom: 60px;
   }
-  
+
   @media (min-width: 1024px) {
-    padding-top: 120px;
-    padding-bottom: 120px;
+    padding-top: 96px;
+    padding-bottom: 96px;
   }
 }
 
