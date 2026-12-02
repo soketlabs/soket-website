@@ -227,6 +227,20 @@ export default function AboutPage() {
                 </Link>
               </div>
             </div>
+            {ABOUT_JOIN.photo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={ABOUT_JOIN.photo.large}
+                srcSet={`${ABOUT_JOIN.photo.small} 1200w, ${ABOUT_JOIN.photo.large} 2400w`}
+                sizes="(min-width: 1024px) 952px, calc(100vw - 48px)"
+                width={ABOUT_JOIN.photo.width}
+                height={ABOUT_JOIN.photo.height}
+                alt={ABOUT_JOIN.photo.alt}
+                loading="lazy"
+                decoding="async"
+                className="block w-full max-w-4xl h-auto mx-auto mt-10 lg:mt-14"
+              />
+            )}
           </div>
         </section>
 

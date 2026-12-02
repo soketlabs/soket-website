@@ -106,4 +106,13 @@ export const ABOUT_JOIN = {
     "We are hiring researchers, engineers, and operators who want to work on foundation models, agent systems, and the infrastructure needed to run them under institutional control.",
   primaryAction: { label: "View open roles", href: "/careers/jobs" },
   secondaryAction: { label: "Contact us", href: "/contact" },
+  // Team photo shown under the text. Two sizes of the same photo: phones load
+  // the 1200px one, big screens the 2400px one.
+  photo: {
+    small: "/images/about/soket-team-1200.jpg",
+    large: "/images/about/soket-team-2400.jpg",
+    width: 2400,
+    height: 1398,
+    alt: "The Soket AI team",
+  },
 };
