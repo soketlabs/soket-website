@@ -1,0 +1,121 @@
+import Head from "next/head";
+import styles from "@/styles/Blogs.module.scss";
+import {
+  EkaStats,
+  LayerStripFigure,
+  ArchitectureFigure,
+  TpotFigure,
+  ThroughputFigure,
+  TokenizerFigure,
+  HumanEvalFigure,
+  BenchmarkTable,
+  Callout,
+  LinkButton,
+} from "@/components/research/Eka1Figures";
+
+{/* Text from the EKA-1 blog the team sent on 2026-12-03 (eka1-blog.html).
+    The report PDF is a copy of github.com/soketlabs/eka-v1-technical-report
+    (Eka_1_Report_Final.pdf), kept on our site like the Loop report. */}
+
+<Head>
+  <title>Introducing EKA-1: an open hybrid MoE model for India, built for the agent era</title>
+  <meta
+    name="description"
+    content="EKA-1 is an open 26B-parameter hybrid Mamba-MoE language model from Soket AI, built for Indian languages, code, math and agentic use, with only 3.6B parameters active per token."
+  />
+  <meta
+    name="keywords"
+    content="EKA-1, Project EKA, Soket AI, technical report, hybrid MoE, Mamba-2, Latent Mixture-of-Experts, Multi-Latent Attention, Indian languages, tokenizer, open weights, IndiaAI Mission"
+  />
+  <meta property="og:title" content="Introducing EKA-1: an open hybrid MoE model for India, built for the agent era" />
+  <meta
+    property="og:description"
+    content="26.3B total, 3.6B active parameters. Mamba-2 + Latent MoE + just 6 attention layers. Top HumanEval of the 8 models compared, and the highest long-generation throughput we measured."
+  />
+  <meta name="author" content="Soket AI Labs" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="bingbot" content="index, follow" />
+  <meta name="yandexbot" content="index, follow" />
+</Head>
+
+<div className={styles.Blogs}>
+
+`3rd December, 2026`
+
+# Introducing EKA-1: an open hybrid MoE model for India, built for the agent era
+
+**Release · Soket AI**
+
+📄 Technical report: [**EKA-1 Technical Report (PDF)**](/reports/eka-1-technical-report.pdf) · 🤗 Model: [**soketlabs/EKA-1**](https://huggingface.co/soketlabs/EKA-1)
+
+EKA-1 is a 26-billion-parameter language model that activates only 3.6 billion parameters per token. It is designed for code, math, reasoning and long agentic sessions, and it treats Indian languages as first-class. We are releasing the post-trained checkpoint today.
+
+<EkaStats />
+
+## Why we built EKA-1
+
+Agents do not answer once and stop. They plan, call tools, read the results and keep going, so a single task can run to tens of thousands of tokens. For most models the cost of each new token grows as the conversation gets longer, because every attention layer has to look back over everything that came before. That makes long agentic sessions slow and expensive to serve.
+
+EKA-1 was designed around that problem, and around a second one: most open models are built English-first, and Indian languages are an afterthought in their data and their tokenizers. EKA-1 is built under the IndiaAI Mission to be efficient to serve at long context and to work well in India's major languages from the start.
+
+## A hybrid architecture: Mamba-2, Mixture-of-Experts, and very little attention
+
+EKA-1 is a 52-layer decoder that mixes three kinds of layers:
+
+- **23 Mamba-2 layers** carry a fixed-size state, so their cost does not grow with the length of the context.
+- **23 Latent Mixture-of-Experts layers** each hold 128 fine-grained experts. A router sends each token to 6 of them, plus one shared expert. This is how a 26B model runs with only 3.6B active parameters.
+- **Just 6 attention layers** (11.5% of the stack) use Multi-Latent Attention, which caches a compressed latent instead of full keys and values.
+
+<LayerStripFigure />
+
+Because so few layers keep a per-token cache, and those layers compress it, a full 64K-token sequence needs only about 0.26 GiB of cache and recurrent state. The model is trained with a combined Muon–AdamW optimizer, QK-Clip to keep attention logits stable, and a multi-token-prediction objective.
+
+<ArchitectureFigure />
+
+## Built for the agent loop
+
+We served EKA-1 and eight open models of similar size on a single H100 with both vLLM and SGLang, sending 100 concurrent requests and growing the number of generated tokens from 1K to 64K.
+
+<TpotFigure />
+
+<ThroughputFigure />
+
+## A tokenizer built for Indian languages
+
+A model can only be as efficient as its tokenizer. EKA-1 uses a new 256K-vocabulary unigram tokenizer trained jointly on Indic text, English, code and math. Fewer tokens per character means cheaper inference, more text in the same context window, and more data seen per training step.
+
+<TokenizerFigure />
+
+## Strong all-round results, before any reinforcement learning
+
+EKA-1 was pretrained on 6.5 trillion tokens drawn from a 13-trillion-token corpus covering 39 natural languages and 100 programming languages, then extended to a 64K context and fine-tuned in stages. The checkpoint we are releasing has had **supervised fine-tuning only, with no RL**. We compared it with seven open-weight models of similar size, most of which were trained with reinforcement learning.
+
+<HumanEvalFigure />
+
+<BenchmarkTable />
+
+Beyond code, EKA-1 scores 92.0 on GSM8K and 92.2 on MATH-500, 80.5 on MMLU-Redux and 82.7 on BoolQ. On the Indian-language benchmarks MILU and XQuAD-IN it ranks 4th of 8 and is ahead of Sarvam-30B on both. Instruction following (IFEval) and MBPP+ are where it trails most, and they are among the areas we expect RL to improve.
+
+## Trained at scale in India
+
+EKA-1 was trained on a dedicated cluster of 896 NVIDIA H100 GPUs, provided by Yotta Data Services under the IndiaAI Mission. Pretraining, mid-training and supervised fine-tuning together used about 793,580 H100 GPU-hours, roughly 37 days on the full cluster. The cluster stayed stable throughout. The three training episodes we hit (attention-logit growth under Muon, a fused cross-entropy kernel issue, and router imbalance) all had numerical or software causes, and the [technical report](/reports/eka-1-technical-report.pdf) describes each one and how we fixed it.
+
+## What's next
+
+<Callout>
+
+This release is the post-trained checkpoint. We are not releasing the base model. **Reinforcement learning is under way**, and we will publish agentic and safety results for the released model once that training is finished.
+
+</Callout>
+
+Alongside the model, we are releasing the tokenizer and our evaluation code, so that others can reproduce our numbers and build efficient open models for Indian languages.
+
+<LinkButton href="https://huggingface.co/soketlabs/EKA-1">Try EKA-1 on Hugging Face</LinkButton>
+
+---
+
+*EKA-1 is the work of the Soket AI team and contributors from the EKA-1 Open-Source Project Call. This work is funded and supported by the IndiaAI Mission, Government of India. We thank Yotta Data Services for access to the GPU cluster used for training.*
+
+</div>

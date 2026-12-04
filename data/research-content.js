@@ -70,6 +70,13 @@ export const RESEARCH_AREAS = [
 
 export const RESEARCH_PUBLICATIONS = [
   {
+    title: "EKA-1 Technical Report",
+    year: "2026",
+    description:
+      "An open 26B hybrid Mamba-MoE model with 3.6B active parameters, built for Indian languages, code, math and agentic use.",
+    href: "/research/eka_1",
+  },
+  {
     title: "When LLMs Stop Following Steps",
     year: "2027",
     description:

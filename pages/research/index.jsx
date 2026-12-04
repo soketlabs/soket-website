@@ -42,8 +42,37 @@ export default function ResearchPage() {
         {/* Kolam Divider */}
         <KolamDivider />
 
-        {/* Research Areas */}
+        {/* Recent Publications (moved above Research Areas on 2026-12-03) */}
         <section className="section-gap border-t border-hairline">
+          <div className="container-content">
+            <SectionLabel>// RECENT WORK</SectionLabel>
+            <h2 className="text-3xl md:text-4xl lg:text-h2 font-medium tracking-tight mb-8">
+              Publications & releases
+            </h2>
+            <MagneticBento className="grid md:grid-cols-2 gap-4">
+              {RESEARCH_PUBLICATIONS.map(({ title, year, description, href }) => (
+                <Link
+                  key={title}
+                  href={href}
+                  className="border border-hairline p-6 group"
+                >
+                  <div className="flex items-start justify-between mb-3">
+                    <h3 className="text-lg font-medium group-hover:text-soket-blue transition-colors">
+                      {title}
+                    </h3>
+                    <span className="font-geist-mono text-xs text-muted">
+                      {year}
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted">{description}</p>
+                </Link>
+              ))}
+            </MagneticBento>
+          </div>
+        </section>
+
+        {/* Research Areas */}
+        <section className="py-16 lg:py-20 border-t border-hairline">
           <div className="container-content">
             <SectionLabel>// RESEARCH AREAS</SectionLabel>
             <h2 className="text-3xl md:text-4xl lg:text-h2 font-medium tracking-tight mb-12">
@@ -83,35 +112,6 @@ export default function ResearchPage() {
                     </div>
                   </div>
                 </article>
-              ))}
-            </MagneticBento>
-          </div>
-        </section>
-
-        {/* Recent Publications */}
-        <section className="py-16 lg:py-20 border-t border-hairline">
-          <div className="container-content">
-            <SectionLabel>// RECENT WORK</SectionLabel>
-            <h2 className="text-3xl md:text-4xl lg:text-h2 font-medium tracking-tight mb-8">
-              Publications & releases
-            </h2>
-            <MagneticBento className="grid md:grid-cols-3 gap-4">
-              {RESEARCH_PUBLICATIONS.map(({ title, year, description, href }) => (
-                <Link
-                  key={title}
-                  href={href}
-                  className="border border-hairline p-6 group"
-                >
-                  <div className="flex items-start justify-between mb-3">
-                    <h3 className="text-lg font-medium group-hover:text-soket-blue transition-colors">
-                      {title}
-                    </h3>
-                    <span className="font-geist-mono text-xs text-muted">
-                      {year}
-                    </span>
-                  </div>
-                  <p className="text-sm text-muted">{description}</p>
-                </Link>
               ))}
             </MagneticBento>
           </div>
