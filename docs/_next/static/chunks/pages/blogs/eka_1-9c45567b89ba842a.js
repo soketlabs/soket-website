@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[740],{34:function(n,u,t){(window.__NEXT_P=window.__NEXT_P||[]).push(["/blogs/eka_1",function(){return t(3278)}])},3278:function(n,u,t){"use strict";t.r(u),t.d(u,{default:function(){return _.default}});var _=t(8122)}},function(n){n.O(0,[122,774,888,179],function(){return n(n.s=34)}),_N_E=n.O()}]);

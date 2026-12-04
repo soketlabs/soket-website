@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[597],{741:function(n,_,u){(window.__NEXT_P=window.__NEXT_P||[]).push(["/research/eka_1",function(){return u(8122)}])}},function(n){n.O(0,[122,774,888,179],function(){return n(n.s=741)}),_N_E=n.O()}]);
