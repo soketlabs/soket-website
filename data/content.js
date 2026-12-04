@@ -83,6 +83,8 @@ export const homeContent = {
     links: [
       { label: "Hugging Face", href: EKA1.huggingFace.href, primary: true },
       { label: "Announcement", href: "/news/eka-1-launch-and-seed-round" },
+      // trace: a white streak keeps travelling around the button's outline.
+      { label: "Read the EKA-1 blog & report", href: "/blogs/eka_1", trace: true },
     ],
   },
 

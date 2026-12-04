@@ -3,8 +3,18 @@ import Image from "next/image";
 import styles from "@/styles/BlogIndex.module.scss";
 
 // Blog posts only. Papers and technical reports are on the Research page
-// (pages/research, listed in data/research-content.js).
+// (pages/research, listed in data/research-content.js). The EKA-1 post is on
+// both, at the user's request: pages/blogs/eka_1.jsx shows the Research page.
 const blogs = [
+  {
+    slug: "eka_1",
+    title:
+      "Introducing EKA-1: an open hybrid Mamba-MoE model for India, built for the agent era",
+    date: "3rd December, 2026",
+    description:
+      "EKA-1 is an open 26B-parameter hybrid Mamba-MoE language model from Soket AI, built for Indian languages, code, math and agentic use, with only 3.6B parameters active per token.",
+    span: 2,
+  },
   {
     slug: "loop",
     title: "Loop: A Lean AI Agent Runtime",

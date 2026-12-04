@@ -66,8 +66,9 @@ export default function LaunchBanner() {
       </div>
 
       {/* Left side: the message and buttons */}
-      {/* Same inner padding as the black slideshow box below it */}
-      <div className="relative p-5 sm:p-6 lg:p-8 md:max-w-[62%]">
+      {/* Same inner padding as the black slideshow box below it. 66% on
+          laptops (62% below) so the three buttons fit on one line there. */}
+      <div className="relative p-5 sm:p-6 lg:p-8 md:max-w-[62%] lg:max-w-[66%]">
         <p className="flex items-center gap-2 font-geist-mono text-[11px] sm:text-xs uppercase tracking-label text-white/60 mb-4 sm:mb-5">
           <span className="relative flex h-2 w-2" aria-hidden="true">
             {!reducedMotion && (
@@ -109,22 +110,41 @@ export default function LaunchBanner() {
           {banner.subline}
         </p>
 
-        <div className="flex flex-wrap gap-3">
-          {banner.links.map(({ label, href, primary }) => (
+        {/* Phones: the buttons stack at full width, so they line up.
+            Wider screens: side by side, wrapping when there's no room. */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          {banner.links.map(({ label, href, primary, trace }) => (
             <Link
               key={href}
               href={href}
               {...(href.startsWith("http")
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
-              className={`inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 font-geist text-sm transition-colors ${
+              className={`group relative inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 font-geist text-sm transition-colors ${
                 primary
                   ? "bg-soket-blue text-white hover:bg-white hover:text-ink"
                   : "border border-white/30 text-white hover:border-white"
               }`}
             >
+              {/* "trace" buttons: a short white streak travels around the
+                  outline, sitting exactly on the 1px border. Hidden when the
+                  visitor's device asks for reduced motion. */}
+              {trace && (
+                <svg className="launch-trace" aria-hidden="true">
+                  <rect x="0" y="0" width="100%" height="100%" pathLength="100" />
+                </svg>
+              )}
               {label}
-              <span aria-hidden="true">→</span>
+              <span
+                aria-hidden="true"
+                className={
+                  trace
+                    ? "inline-block transition-transform duration-200 group-hover:translate-x-[4px]"
+                    : undefined
+                }
+              >
+                →
+              </span>
             </Link>
           ))}
         </div>
@@ -153,11 +173,37 @@ export default function LaunchBanner() {
             opacity: 0;
           }
         }
+        .launch-trace {
+          position: absolute;
+          left: -1px;
+          top: -1px;
+          width: calc(100% + 2px);
+          height: calc(100% + 2px);
+          pointer-events: none;
+        }
+        .launch-trace rect {
+          fill: none;
+          stroke: #fff;
+          stroke-width: 2;
+          stroke-dasharray: 14 86;
+          animation: launch-trace 4s linear infinite;
+        }
+        @keyframes launch-trace {
+          from {
+            stroke-dashoffset: 100;
+          }
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
         @media (prefers-reduced-motion: reduce) {
           .launch-ring {
             animation: none;
             opacity: 0.35;
             transform: scale(1.4);
+          }
+          .launch-trace {
+            display: none;
           }
         }
       `}</style>
