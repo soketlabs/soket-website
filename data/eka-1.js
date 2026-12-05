@@ -34,4 +34,11 @@ export const EKA1 = {
     label: "Download on Hugging Face",
     href: "https://huggingface.co/soketlabs/EKA-1",
   },
+
+  // The technical report PDF, kept on our own site (public/reports/). Its
+  // buttons on the Project EKA page open the PDF itself in a new tab.
+  technicalReport: {
+    label: "EKA-1 Technical Report",
+    href: "/reports/eka-1-technical-report.pdf",
+  },
 };

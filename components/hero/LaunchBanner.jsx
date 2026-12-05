@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { homeContent } from "@/data/content";
+import TraceOutline from "@/components/decorative/TraceOutline";
 
 // Temporary EKA-1 launch banner at the top of the home page, built in the
 // site's own style (same black, font, buttons and blue as the rest of the
@@ -127,13 +128,8 @@ export default function LaunchBanner() {
               }`}
             >
               {/* "trace" buttons: a short white streak travels around the
-                  outline, sitting exactly on the 1px border. Hidden when the
-                  visitor's device asks for reduced motion. */}
-              {trace && (
-                <svg className="launch-trace" aria-hidden="true">
-                  <rect x="0" y="0" width="100%" height="100%" pathLength="100" />
-                </svg>
-              )}
+                  outline (components/decorative/TraceOutline.jsx) */}
+              {trace && <TraceOutline />}
               {label}
               <span
                 aria-hidden="true"
@@ -173,37 +169,11 @@ export default function LaunchBanner() {
             opacity: 0;
           }
         }
-        .launch-trace {
-          position: absolute;
-          left: -1px;
-          top: -1px;
-          width: calc(100% + 2px);
-          height: calc(100% + 2px);
-          pointer-events: none;
-        }
-        .launch-trace rect {
-          fill: none;
-          stroke: #fff;
-          stroke-width: 2;
-          stroke-dasharray: 14 86;
-          animation: launch-trace 4s linear infinite;
-        }
-        @keyframes launch-trace {
-          from {
-            stroke-dashoffset: 100;
-          }
-          to {
-            stroke-dashoffset: 0;
-          }
-        }
         @media (prefers-reduced-motion: reduce) {
           .launch-ring {
             animation: none;
             opacity: 0.35;
             transform: scale(1.4);
-          }
-          .launch-trace {
-            display: none;
           }
         }
       `}</style>

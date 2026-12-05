@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MagneticBento from "@/components/MagneticBento";
 import SectionLabel from "@/components/sections/SectionLabel";
+import TraceOutline from "@/components/decorative/TraceOutline";
 import { EKA1 } from "@/data/eka-1";
 
 const CAPABILITIES = [
@@ -140,16 +141,25 @@ const RELEASES = [
   },
 ];
 
-// The button under the page's heading. Its Hugging Face link is set in
-// data/eka-1.js. (The technical report and blog buttons were removed on
-// 2026-12-01: neither is coming for now.) Links to other sites (https://...)
-// open in a new tab.
+// The buttons under the page's heading, one below the other. Links are set
+// in data/eka-1.js. The technical report button (added back 2026-12-05, user's
+// request) opens the PDF itself. Links to other sites (https://...) and PDFs
+// open in a new tab. trace: colour of the streak of light that travels round
+// the button's outline (components/decorative/TraceOutline.jsx); Soket blue
+// here because white would not show on the light background.
 const EKA_HERO_LINKS = [
   { label: "Open weights on Hugging Face", href: EKA1.huggingFace.href },
+  {
+    label: EKA1.technicalReport.label,
+    href: EKA1.technicalReport.href,
+    trace: "#1b41ff",
+  },
 ];
 
 const externalProps = (href) =>
-  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  href.startsWith("http") || href.endsWith(".pdf")
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
 
 export default function ProjectEkaPage() {
   return (
@@ -183,20 +193,20 @@ export default function ProjectEkaPage() {
             frontier math, code, and reasoning models in parallel with sovereign
             multilingual AI for Indian and Global South languages.
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            {EKA_HERO_LINKS.map(({ label, href }, index) => (
+          {/* One below the other, both as wide as the wider one */}
+          <div className="inline-flex flex-col gap-3">
+            {EKA_HERO_LINKS.map(({ label, href, trace }, index) => (
               <Link
                 key={label}
                 href={href}
-                {...(href.startsWith("http")
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                className={`inline-flex items-center justify-center gap-2 px-6 py-3 font-geist text-sm transition-colors ${
+                {...externalProps(href)}
+                className={`relative inline-flex items-center justify-center gap-2 px-6 py-3 font-geist text-sm transition-colors ${
                   index === 0
                     ? "bg-ink text-white hover:bg-soket-blue"
                     : "border border-ink text-ink hover:border-soket-blue hover:text-soket-blue"
                 }`}
               >
+                {trace && <TraceOutline color={trace} />}
                 {label}
                 <span aria-hidden="true">↗</span>
               </Link>
@@ -205,7 +215,8 @@ export default function ProjectEkaPage() {
         </div>
       </section>
 
-      {/* EKA-1 release: the model's specs and the Hugging Face button */}
+      {/* EKA-1 release: the model's specs, the Hugging Face button and the
+          technical report button */}
       <section className="section-gap border-t border-hairline">
         <div className="container-content">
           <div className="relative bg-ink text-white p-6 sm:p-8 lg:p-10 grid gap-8 lg:grid-cols-12 lg:gap-12 lg:items-center">
@@ -218,7 +229,7 @@ export default function ProjectEkaPage() {
               }}
               aria-hidden="true"
             />
-            <div className="lg:col-span-5 flex flex-col items-start">
+            <div className="lg:col-span-6 flex flex-col items-start">
               <div className="flex flex-wrap items-center gap-3 mb-5">
                 <span className="font-geist-mono text-[10px] uppercase tracking-label px-2 py-1 bg-soket-blue text-white">
                   Available now
@@ -234,16 +245,31 @@ export default function ProjectEkaPage() {
               <p className="font-geist-mono text-xs text-white/50 mb-8">
                 {EKA1.summary}
               </p>
-              <Link
-                href={EKA1.huggingFace.href}
-                {...externalProps(EKA1.huggingFace.href)}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-ink font-geist text-sm hover:bg-soket-blue hover:text-white transition-colors"
-              >
-                {EKA1.huggingFace.label}
-                <span aria-hidden="true">→</span>
-              </Link>
+              {/* Side by side on laptops: the left half of the box is just wide
+                  enough with px-5 (it wraps on smaller screens) */}
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href={EKA1.huggingFace.href}
+                  {...externalProps(EKA1.huggingFace.href)}
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-white text-ink font-geist text-sm hover:bg-soket-blue hover:text-white transition-colors"
+                >
+                  {EKA1.huggingFace.label}
+                  <span aria-hidden="true">→</span>
+                </Link>
+                {/* Opens the PDF itself, in a new tab. White streak of light
+                    round the outline, as on the home page banner. */}
+                <Link
+                  href={EKA1.technicalReport.href}
+                  {...externalProps(EKA1.technicalReport.href)}
+                  className="relative inline-flex items-center gap-2 px-5 py-3 border border-white/30 text-white font-geist text-sm hover:border-white transition-colors"
+                >
+                  <TraceOutline />
+                  {EKA1.technicalReport.label}
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
             </div>
-            <ul className="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-white/15 border border-white/15">
+            <ul className="lg:col-span-6 grid sm:grid-cols-2 gap-px bg-white/15 border border-white/15">
               {EKA1.specs.map((spec, index) => (
                 <li key={spec} className="bg-ink p-5 lg:p-6 min-w-0">
                   <span className="block font-geist-mono text-xs text-white/40 mb-2">
